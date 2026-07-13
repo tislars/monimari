@@ -4,9 +4,12 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     Numeric,
+    SmallInteger,
     String,
     Table,
+    Text,
     TIMESTAMP,
+    UniqueConstraint,
     func,
 )
 
@@ -49,5 +52,39 @@ tracked_tickers = Table(
     Column("company_name", String(100), nullable=False),
     Column("exchange", String(20), nullable=False),
     Column("sector", String(30), nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+)
+
+region_ticker_mappings = Table(
+    "region_ticker_mappings",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column(
+        "region_id",
+        ForeignKey("tracked_regions.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column(
+        "ticker_id",
+        ForeignKey("tracked_tickers.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("relationship", String(20), nullable=False, server_default="primary"),
+    Column("hypothesis", Text, nullable=False),
+    Column("display_order", SmallInteger, nullable=False, server_default="0"),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
+    UniqueConstraint("region_id", "ticker_id"),
+)
+
+tracked_vessels = Table(
+    "tracked_vessels",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("imo_number", String(7), nullable=False, unique=True),
+    Column("mmsi", String(9), nullable=True),
+    Column("vessel_name", String(100), nullable=True),
+    Column("vessel_type", String(40), nullable=True),
+    Column("operator", String(60), nullable=True),
+    Column("region_id", ForeignKey("tracked_regions.id", ondelete="SET NULL"), nullable=True),
     Column("created_at", TIMESTAMP(timezone=True), nullable=False, server_default=func.now()),
 )
