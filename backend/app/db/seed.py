@@ -1,8 +1,7 @@
-import os
-
 from sqlalchemy import create_engine
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
+from app.config import require_env
 from app.db.tables import (
     region_ticker_mappings,
     tracked_ports,
@@ -165,7 +164,7 @@ def seed(conn) -> None:
 
 
 def main() -> None:
-    engine = create_engine(os.environ["DATABASE_URL"])
+    engine = create_engine(require_env("DATABASE_URL"))
     with engine.begin() as conn:
         seed(conn)
     print("Seed complete.")

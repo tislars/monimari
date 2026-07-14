@@ -2,6 +2,13 @@
 
 The Supply Chain Sentiment Ticker — see [SCOPE.md](SCOPE.md) for the project overview and [BACKLOG.md](BACKLOG.md) for the Phase 1 backlog.
 
+## Required API keys
+
+The backend fails fast at boot if these aren't set — copy `.env.example` to `.env` and fill them in:
+
+- **`AISSTREAM_API_KEY`** — sign up at [aisstream.io](https://aisstream.io/), the free tier gives you an API key from your account dashboard.
+- **`ALPHAVANTAGE_API_KEY`** — get a free key instantly at [alphavantage.co/support/#api-key](https://www.alphavantage.co/support/#api-key), no account needed beyond an email address.
+
 ## Quick start (backend + Postgres)
 
 ```
